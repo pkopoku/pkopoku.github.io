@@ -4,57 +4,23 @@ import SWELayout from '../../layouts/SWELayout.astro';
 const experience = [
   {
     company: 'Bloomberg LP',
-    location: 'London, United Kingdom',
-    roles: [
-      {
-        title: 'Senior Software Engineer — Multi-Asset Indices',
-        period: '2022 – present',
-        responsibility: 'Building and maintaining Strategy Index calculators for 3rd party clients.',
-        impact: 'Designed a fluent framework for Multi-Asset Index creation that made product teams <strong>much</strong> faster at self-serving Indices.',
-      },
-    ],
+    period: '2022 – present',
+    summary: 'Built Multi-Asset Index calculators and a framework that made product teams self-serve faster.',
   },
   {
     company: 'FactSet Research Systems',
-    location: 'London, United Kingdom',
-    roles: [
-      {
-        title: 'Software Engineer L3 — User Configurable Feeds',
-        period: '2020 – 2022',
-        responsibility: 'Designed and built new infrastructure to unify FactSet\'s various data feed products under one standardised platform.',
-        impact: 'Managed a summer intern project expanding access to FactSet data via GraphQL and AWS, from conception through to delivery.',
-      },
-      {
-        title: 'Software Engineer L2 — Benchmark Data Feeds',
-        period: '2018 – 2020',
-        responsibility: 'Created and managed RESTful APIs on .NET/C#, including a full migration of the Benchmark Data Feed API to .NET Core.',
-        impact: 'Migrated the entire codebase from Perforce to Git and established a CI pipeline via Jenkins — modernising the team\'s development end-to-end workflow.',
-      },
-    ],
+    period: '2018 – 2022',
+    summary: 'Modernised data feed infrastructure end-to-end — REST APIs, GraphQL, Git migration, and CI/CD.',
   },
   {
     company: 'Vodafone',
-    location: 'Accra, Ghana',
-    roles: [
-      {
-        title: 'Solutions Specialist — Products & Tariffs',
-        period: '2014 – 2016',
-        responsibility: 'Built the customer loyalty management system for Vodafone Ghana\'s largest ever nationwide promotion, serving 6 million subscribers.',
-        impact: 'Reduced promotion subscription failure rate by 66% through targeted failover mechanisms and geo-redundant architecture.',
-      },
-    ],
+    period: '2014 – 2016',
+    summary: 'Engineered a loyalty management system for a nationwide promotion; cut subscription failure rate by 66%.',
   },
   {
     company: 'Nandimobile',
-    location: 'Accra, Ghana',
-    roles: [
-      {
-        title: 'Software Developer',
-        period: '2013 – 2014',
-        responsibility: 'Maintained and extended marketing campaign software; developed Android applications for consumer and healthcare markets.',
-        impact: 'Shipped the Healthline mobile app for Vodafone Ghana — it won a CIMG award and reached 10,000 downloads.',
-      },
-    ],
+    period: '2013 – 2014',
+    summary: 'Shipped Android apps for consumer and healthcare markets, including an award-winning health app.',
   },
 ];
 
@@ -82,29 +48,14 @@ const skills = [
       Experience
     </h2>
 
-    <div class="flex flex-col gap-16">
+    <div class="flex flex-col gap-6">
       {experience.map((place) => (
-        <div>
-          <!-- Company header -->
-          <div class="flex items-baseline justify-between mb-8 pb-4 border-b" style="border-color: var(--color-ink-mid);">
-            <h3 class="font-serif text-2xl font-bold" style="color: var(--color-paper);">{place.company}</h3>
-            <span class="font-mono text-xs shrink-0 ml-6" style="color: var(--color-paper-dim);">{place.location}</span>
+        <div class="flex flex-col gap-1 py-4 border-b" style="border-color: var(--color-ink-mid);">
+          <div class="flex items-baseline justify-between">
+            <h3 class="font-serif text-xl font-bold" style="color: var(--color-paper);">{place.company}</h3>
+            <span class="font-mono text-xs shrink-0 ml-6" style="color: var(--color-paper-dim);">{place.period}</span>
           </div>
-
-          <!-- Roles -->
-          <div class="flex flex-col gap-10 pl-0 md:pl-4">
-            {place.roles.map((role) => (
-              <div>
-                <p class="font-mono text-xs mb-3" style="color: var(--color-gold);">{role.title}</p>
-                <ul class="flex flex-col gap-3">
-                  <li class="text-sm leading-relaxed pl-4 border-l" style="color: var(--color-paper-dim); border-color: var(--color-ink-mid);">
-                    {role.responsibility}
-                  </li>
-                  <li class="text-sm leading-relaxed pl-4 border-l" style="color: var(--color-paper); border-color: var(--color-gold);" set:html={role.impact} />
-                </ul>
-              </div>
-            ))}
-          </div>
+          <p class="text-sm leading-relaxed" style="color: var(--color-paper-dim);">{place.summary}</p>
         </div>
       ))}
     </div>
